@@ -1,5 +1,6 @@
 /* CSV column count: one linear pass over raw bytes.
-   LF emits the count and resets state; a quote toggles the flag
+   LF emits the count and resets state (the quote flag never carries
+   across a line); a quote toggles the flag wherever it stands
    (doubled inside quotes is a literal); a comma outside quotes
    starts a new field. Everything else is inert. */
 const fs = require("node:fs");
